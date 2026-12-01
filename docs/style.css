@@ -252,6 +252,11 @@ figcaption b { color: var(--ink); font-weight: 600; }
 .clip figcaption { font-size: 0.86rem; }
 .clip figcaption .tag { display: block; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.15rem; }
 .clip.wide { flex-basis: 100%; }
+/* a tall, thin detail (the OUT meter): drawn at a fixed width, centred over its caption */
+.clip.slim .shot { width: fit-content; margin: 0 auto;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+.clip.slim .shot img { width: var(--iw, 52px);
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)); }
 .clip.tilt .shot { transform: rotate(-0.6deg); }
 .clip.tilt2 .shot { transform: rotate(0.5deg); }
 .clip.round .shot { clip-path: circle(49% at 50% 50%); padding: 3px; }
