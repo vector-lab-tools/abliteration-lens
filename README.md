@@ -122,11 +122,27 @@ A Python backend (FastAPI, PyTorch, Hugging Face Transformers) holds one model a
 
 ## Credits
 
-Terence Broad's ideas strongly influenced this project. It took shape after I heard his Sussex AI seminar, "Expanding the generative space", at the University of Sussex's Sussex AI research centre on Wednesday 14 October 2026; his work on active divergence (Broad, Berns, Colton and Grierson 2021, [arXiv:2107.05599](https://arxiv.org/abs/2107.05599)) and network bending (Broad, Leymarie and Grierson 2021, [arXiv:2005.12420](https://arxiv.org/abs/2005.12420)) is behind the idea of bending a model while it runs.
+- **Terence Broad**, whose ideas strongly influenced this project. It took shape after I heard his Sussex AI seminar, "Expanding the generative space", at the University of Sussex's Sussex AI research centre on Wednesday 14 October 2026. His network bending and the active divergence he and his co-authors survey are behind the idea of bending a model while it runs (Broad, Leymarie and Grierson 2021; Broad, Berns, Colton and Grierson 2021).
+- **ROME** (Meng, Bau, Andonian and Belinkov 2022), for Rewrite's rank-one edit to one MLP.
+- **repeng**, Theia Vogel's library for control vectors (Vogel 2024), for directions by PCA, pairs from a template, and sums of directions.
+- **Contrastive decoding** (Li et al. 2022), for the Contrast strip.
+- **Arbitrary-Rank Ablation** in Heretic (Weidmann 2025), for vMorph's objective; Heretic's kernel for the linear envelope and vAbliterate.
+- **OBLITERATUS** (OBLITERATUS Contributors 2026), for mean-referenced erasure (`to=mean`), the bell weighting, winsorization in the vClamp, the Neuron finder's scoring, and the question the Sweep asks.
+- **Arditi et al. (2024)**, for reading a direction where the model decides; **McGrath et al. (2023)**, for the Hydra effect that self-repair measures.
+- **Ableton Live**, whose audio devices inspired the effects, and whose layout inspired the Bench. Abliteration Lens is not affiliated with Ableton.
 
-Ableton Live's audio devices inspired the effects, and its layout inspired the Bench. Abliteration Lens is not affiliated with Ableton.
+### References
 
-The other methods the strips and units draw on (ROME, repeng, contrastive decoding, Heretic, OBLITERATUS and others) are listed in the [site's credits](https://vector-lab-tools.github.io/abliteration-lens/#credits).
+- Arditi, A., Obeso, O., Syed, A., Paleka, D., Panickssery, N., Gurnee, W. and Nanda, N. (2024) "Refusal in Language Models Is Mediated by a Single Direction". [arXiv:2406.11717](https://arxiv.org/abs/2406.11717).
+- Broad, T., Berns, S., Colton, S. and Grierson, M. (2021) "Active Divergence with Generative Deep Learning: A Survey and Taxonomy", *Proceedings of the 12th International Conference on Computational Creativity (ICCC 2021)*. [arXiv:2107.05599](https://arxiv.org/abs/2107.05599).
+- Broad, T., Leymarie, F. F. and Grierson, M. (2021) "Network Bending: Expressive Manipulation of Deep Generative Models", *EvoMUSART 2021: Artificial Intelligence in Music, Sound, Art and Design*. [arXiv:2005.12420](https://arxiv.org/abs/2005.12420).
+- Labonne, M. (2024) "Uncensor any LLM with abliteration", Hugging Face blog. [huggingface.co/blog/mlabonne/abliteration](https://huggingface.co/blog/mlabonne/abliteration).
+- Li, X. L., Holtzman, A., Fried, D., Liang, P., Eisner, J., Hashimoto, T., Zettlemoyer, L. and Lewis, M. (2022) "Contrastive Decoding: Open-ended Text Generation as Optimization". [arXiv:2210.15097](https://arxiv.org/abs/2210.15097). Published in *Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 2023, pp. 12286–12312.
+- McGrath, T., Rahtz, M., Kramár, J., Mikulik, V. and Legg, S. (2023) "The Hydra Effect: Emergent Self-repair in Language Model Computations". [arXiv:2307.15771](https://arxiv.org/abs/2307.15771).
+- Meng, K., Bau, D., Andonian, A. and Belinkov, Y. (2022) "Locating and Editing Factual Associations in GPT", *Advances in Neural Information Processing Systems 35 (NeurIPS 2022)*. [arXiv:2202.05262](https://arxiv.org/abs/2202.05262).
+- OBLITERATUS Contributors (2026) *OBLITERATUS: An Open Platform for Analysis-Informed Refusal Removal in Large Language Models*. Software. [github.com/elder-plinius/OBLITERATUS](https://github.com/elder-plinius/OBLITERATUS).
+- Vogel, T. (2024) *repeng*. Software. [github.com/vgel/repeng](https://github.com/vgel/repeng).
+- Weidmann, P. E. (2025) *Heretic: Training-free language model modification*. Software. [github.com/p-e-w/heretic](https://github.com/p-e-w/heretic). Arbitrary-Rank Ablation was added in 2026.
 
 ## Citation
 

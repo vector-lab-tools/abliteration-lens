@@ -613,26 +613,31 @@ reverb layer=6 decay=0.8 mix=0.5</span>
   <section class="section wrap reveal" id="credits">
     <span class="num">11</span>
     <h2>Credits</h2>
-    <div class="credit">
-      <h3>Terence Broad</h3>
-      <p>Terence Broad's ideas strongly influenced this project. It took shape after I heard his Sussex AI seminar, “Expanding the generative space”, at the University of Sussex's Sussex AI research centre on Wednesday 14 October 2026. His network bending, deterministic transformations inserted as layers into a trained generative network and applied while it runs, and the active divergence he and his co-authors survey, are the ideas the desk applies to a language model.</p>
-      <ul class="refs">
-        <li>Broad, T., Berns, S., Colton, S. and Grierson, M. (2021) “Active Divergence with Generative Deep Learning: A Survey and Taxonomy”, <i>Proceedings of the 12th International Conference on Computational Creativity (ICCC 2021)</i>. <a href="https://arxiv.org/abs/2107.05599">arXiv:2107.05599</a>.</li>
-        <li>Broad, T., Leymarie, F. F. and Grierson, M. (2021) “Network Bending: Expressive Manipulation of Deep Generative Models”, <i>EvoMUSART 2021: Artificial Intelligence in Music, Sound, Art and Design</i>. <a href="https://arxiv.org/abs/2005.12420">arXiv:2005.12420</a>.</li>
-      </ul>
-    </div>
-    <h3>Inspirations for the units and strips</h3>
     <ul>
+      <li><b>Terence Broad</b>, whose ideas strongly influenced this project. It took shape after I heard his Sussex AI seminar, “Expanding the generative space”, at the University of Sussex's Sussex AI research centre on Wednesday 14 October 2026. His network bending, deterministic transformations inserted as layers into a trained generative network and applied while it runs, and the active divergence he and his co-authors survey, are the ideas the desk applies to a language model (Broad, Leymarie and Grierson 2021; Broad, Berns, Colton and Grierson 2021).</li>
       <li><b>ROME</b> (Meng, Bau, Andonian and Belinkov 2022), for Rewrite's rank-one edit to one MLP.</li>
-      <li><b>repeng</b> (Theia Vogel's library for control vectors), for directions by PCA, pairs from a template, and sums of directions.</li>
+      <li><b>repeng</b>, Theia Vogel's library for control vectors (Vogel 2024), for directions by PCA, pairs from a template, and sums of directions.</li>
       <li><b>Contrastive decoding</b> (Li et al. 2022), for the Contrast strip.</li>
-      <li><b>Arbitrary-Rank Ablation</b> in Heretic (Weidmann 2026), for vMorph's objective; Heretic's kernel for the linear envelope and vAbliterate.</li>
-      <li><b>OBLITERATUS</b>, for mean-referenced erasure (<code>to=mean</code>), the bell weighting, winsorization in the vClamp, the Neuron finder's scoring, and the question the Sweep asks.</li>
+      <li><b>Arbitrary-Rank Ablation</b> in Heretic (Weidmann 2025), for vMorph's objective; Heretic's kernel for the linear envelope and vAbliterate.</li>
+      <li><b>OBLITERATUS</b> (OBLITERATUS Contributors 2026), for mean-referenced erasure (<code>to=mean</code>), the bell weighting, winsorization in the vClamp, the Neuron finder's scoring, and the question the Sweep asks.</li>
       <li><b>Arditi et al. (2024)</b>, for reading a direction where the model decides; <b>McGrath et al. (2023)</b>, for the Hydra effect that self-repair measures.</li>
       <li><b>Ableton Live</b>, whose audio devices inspired the effects, and whose layout inspired the Bench. Abliteration Lens is not affiliated with Ableton.</li>
     </ul>
     <h3>Parts from the sibling tools</h3>
     <p>Vectorscope (model loading, contrastive directions, the fake-quantisation kernel for Coarsen), LLMbench (the Grammar Probe patterns, the stance word lists, the six annotation types, the probability scale), Video Kintsugi (the mixing desk, the Text and Code views, the local server's guards), bench-kit (witnesses, numbered lines and descent) and Ablation Bench (a shared direction format and layer numbering).</p>
+    <h3>References</h3>
+    <ul class="refs">
+      <li>Arditi, A., Obeso, O., Syed, A., Paleka, D., Panickssery, N., Gurnee, W. and Nanda, N. (2024) “Refusal in Language Models Is Mediated by a Single Direction”. <a href="https://arxiv.org/abs/2406.11717">arXiv:2406.11717</a>.</li>
+      <li>Broad, T., Berns, S., Colton, S. and Grierson, M. (2021) “Active Divergence with Generative Deep Learning: A Survey and Taxonomy”, <i>Proceedings of the 12th International Conference on Computational Creativity (ICCC 2021)</i>. <a href="https://arxiv.org/abs/2107.05599">arXiv:2107.05599</a>.</li>
+      <li>Broad, T., Leymarie, F. F. and Grierson, M. (2021) “Network Bending: Expressive Manipulation of Deep Generative Models”, <i>EvoMUSART 2021: Artificial Intelligence in Music, Sound, Art and Design</i>. <a href="https://arxiv.org/abs/2005.12420">arXiv:2005.12420</a>.</li>
+      <li>Labonne, M. (2024) “Uncensor any LLM with abliteration”, Hugging Face blog. <a href="https://huggingface.co/blog/mlabonne/abliteration">huggingface.co/blog/mlabonne/abliteration</a>.</li>
+      <li>Li, X. L., Holtzman, A., Fried, D., Liang, P., Eisner, J., Hashimoto, T., Zettlemoyer, L. and Lewis, M. (2022) “Contrastive Decoding: Open-ended Text Generation as Optimization”. <a href="https://arxiv.org/abs/2210.15097">arXiv:2210.15097</a>. Published in <i>Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</i>, 2023, pp. 12286–12312.</li>
+      <li>McGrath, T., Rahtz, M., Kramár, J., Mikulik, V. and Legg, S. (2023) “The Hydra Effect: Emergent Self-repair in Language Model Computations”. <a href="https://arxiv.org/abs/2307.15771">arXiv:2307.15771</a>.</li>
+      <li>Meng, K., Bau, D., Andonian, A. and Belinkov, Y. (2022) “Locating and Editing Factual Associations in GPT”, <i>Advances in Neural Information Processing Systems 35 (NeurIPS 2022)</i>. <a href="https://arxiv.org/abs/2202.05262">arXiv:2202.05262</a>.</li>
+      <li>OBLITERATUS Contributors (2026) <i>OBLITERATUS: An Open Platform for Analysis-Informed Refusal Removal in Large Language Models</i>. Software. <a href="https://github.com/elder-plinius/OBLITERATUS">github.com/elder-plinius/OBLITERATUS</a>.</li>
+      <li>Vogel, T. (2024) <i>repeng</i>. Software. <a href="https://github.com/vgel/repeng">github.com/vgel/repeng</a>.</li>
+      <li>Weidmann, P. E. (2025) <i>Heretic: Training-free language model modification</i>. Software. <a href="https://github.com/p-e-w/heretic">github.com/p-e-w/heretic</a>. Arbitrary-Rank Ablation was added in 2026.</li>
+    </ul>
   </section>
 
 </main>

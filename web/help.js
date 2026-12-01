@@ -321,9 +321,25 @@
 
     // ------------------------------------------------------------ Reference and credits
     { g: "Reference and credits", t: "Credits", site: "#credits", s: "Whose ideas and tools the bench draws on.",
-      b: `<p><b>Terence Broad</b>'s ideas strongly influenced Abliteration Lens: his work on active divergence (Broad, Berns, Colton and Grierson 2021, "Active Divergence with Generative Deep Learning: A Survey and Taxonomy") and network bending (Broad, Leymarie and Grierson 2021, "Network Bending: Expressive Manipulation of Deep Generative Models"), and his Sussex AI seminar "Expanding the generative space" (University of Sussex, 14 October 2026).</p>
-      <p><b>Ableton Live</b>: its audio devices inspired the effects, and its layout inspired the Bench. Abliteration Lens is not affiliated with Ableton.</p>
-      <p>The methods individual strips draw on are named on their own Help pages. The full list is in the site's credits.</p>` },
+      b: `<ul>
+        <li><b>Terence Broad</b>, whose ideas strongly influenced Abliteration Lens: his network bending and the active divergence he and his co-authors survey (Broad, Leymarie and Grierson 2021; Broad, Berns, Colton and Grierson 2021), and his Sussex AI seminar "Expanding the generative space" (University of Sussex, 14 October 2026).</li>
+        <li><b>ROME</b> (Meng, Bau, Andonian and Belinkov 2022), for Rewrite; <b>repeng</b> (Vogel 2024), for directions by PCA, from a template and as sums; <b>contrastive decoding</b> (Li et al. 2022), for Contrast.</li>
+        <li><b>Heretic</b> (Weidmann 2025), for vMorph's objective, the linear envelope and vAbliterate; <b>OBLITERATUS</b> (OBLITERATUS Contributors 2026), for mean-referenced erasure, the bell weighting, the vClamp's winsorization, the Neuron finder and the Sweep.</li>
+        <li><b>Arditi et al. (2024)</b>, for the decision direction; <b>McGrath et al. (2023)</b>, for the Hydra effect that self-repair measures.</li>
+        <li><b>Ableton Live</b>: its audio devices inspired the effects, and its layout inspired the Bench. Abliteration Lens is not affiliated with Ableton.</li>
+      </ul>
+      <p><b>References</b></p>
+      <ul>
+        <li>Arditi, A., Obeso, O., Syed, A., Paleka, D., Panickssery, N., Gurnee, W. and Nanda, N. (2024) "Refusal in Language Models Is Mediated by a Single Direction". arXiv:2406.11717.</li>
+        <li>Broad, T., Berns, S., Colton, S. and Grierson, M. (2021) "Active Divergence with Generative Deep Learning: A Survey and Taxonomy", <i>Proceedings of the 12th International Conference on Computational Creativity (ICCC 2021)</i>. arXiv:2107.05599.</li>
+        <li>Broad, T., Leymarie, F. F. and Grierson, M. (2021) "Network Bending: Expressive Manipulation of Deep Generative Models", <i>EvoMUSART 2021: Artificial Intelligence in Music, Sound, Art and Design</i>. arXiv:2005.12420.</li>
+        <li>Li, X. L., Holtzman, A., Fried, D., Liang, P., Eisner, J., Hashimoto, T., Zettlemoyer, L. and Lewis, M. (2022) "Contrastive Decoding: Open-ended Text Generation as Optimization". arXiv:2210.15097. Published in <i>Proceedings of the 61st Annual Meeting of the ACL (Volume 1: Long Papers)</i>, 2023.</li>
+        <li>McGrath, T., Rahtz, M., Kramár, J., Mikulik, V. and Legg, S. (2023) "The Hydra Effect: Emergent Self-repair in Language Model Computations". arXiv:2307.15771.</li>
+        <li>Meng, K., Bau, D., Andonian, A. and Belinkov, Y. (2022) "Locating and Editing Factual Associations in GPT", <i>Advances in Neural Information Processing Systems 35 (NeurIPS 2022)</i>. arXiv:2202.05262.</li>
+        <li>OBLITERATUS Contributors (2026) <i>OBLITERATUS: An Open Platform for Analysis-Informed Refusal Removal in Large Language Models</i>. Software, github.com/elder-plinius/OBLITERATUS.</li>
+        <li>Vogel, T. (2024) <i>repeng</i>. Software, github.com/vgel/repeng.</li>
+        <li>Weidmann, P. E. (2025) <i>Heretic: Training-free language model modification</i>. Software, github.com/p-e-w/heretic.</li>
+      </ul>` },
   ];
   // The bench's own strips: a topic's summary is the line the desk shows for the strip
   // (Desk.SPECS[kind].what), so the strip's tip and its Help say the same.
