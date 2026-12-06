@@ -185,7 +185,7 @@
     { g: "Effects and units (VAU)", t: "Effects", site: "#units", vau: "units.html",
       s: "Audio-style effects on the residual stream at a layer.",
       b: `<p>Each effect acts on the residual stream at one layer (or several), as Steer does. Its levels are set against the stream's ordinary size and spread at that layer, measured once over the reference corpus with the model unchanged.</p>
-      <p>The first position of a text, where models put an attention sink, is left out of those measures, and vLookback, vAverage and vQuantise's hold neither change it nor draw on it (every model the Lens loads has a sink there). The units that keep earlier positions keep only the ones they read. At its neutral setting each one leaves the text exactly as the Original.</p>
+      <p>The first position of a text, where models put an attention sink, is left out of those measures, and vLookback, vAverage, vAnti-Synth and vQuantise's hold neither change it nor draw on it (every model the Lens loads has a sink there). The units that keep earlier positions keep only the ones they read. At its neutral setting each one leaves the text exactly as the Original.</p>
       <p>Each effect has an activity meter like any other strip, and the Code view prints its hook.</p>
       ${UNIT_INTRO}${UNIT_LIST("effect")}` },
     { g: "Effects and units (VAU)", t: "Unit interventions", site: "#units", vau: "units.html",
@@ -221,7 +221,7 @@
       <p>It cannot run beside a strip that changes the model itself (Coarsen, Reorder, Exit), since the original model must be read in the same step. Like the other sampler bends it does not count in the loudness, which reads the models' distributions.</p>` },
     { g: "The sampler", t: "Chorus", s: "Several detuned copies of the model, averaged.",
       b: `<p><code>chorus layer=6 voices=3 sigma=0.3</code> writes with several slightly detuned copies of the model at once. Each voice is the chain with noise added to the stream at that layer (scaled to the stream's size, as Noise's is) from its own seed, run with its own cache. At each step the next token is drawn from the average of the dry chain's and the voices' probabilities.</p>
-      <p>Voices 0 is neutral. Each voice is a further pass at every step, so three voices take about four times as long. Effects that keep earlier positions (vLookback, vAverage, vQuantise, vRepeat) share their memory between the voices.</p>` },
+      <p>Voices 0 is neutral. Each voice is a further pass at every step, so three voices take about four times as long. Effects that keep earlier positions (vLookback, vAverage, vQuantise, vRepeat, vAnti-Synth) share their memory between the voices.</p>` },
     { g: "The sampler", t: "Sampler bend", s: "Changes how the next token is chosen; the model is untouched.",
       b: `${dl([["<code>sample mode=ban-top k=1</code>", "forbids the k most probable next tokens."], ["<code>mode=ceiling p=0.3</code>", "allows only tokens with probability at or below p."], ["<code>mode=invert</code>", "makes the least probable of the allowed candidates the most likely."]])}
       <p>These act on the choice of the next token, not on the model: the diverged model's probabilities are the original model's, and the desk marks these strips with a dashed border. LLMbench's Sampling Probe is the related tool.</p>` },

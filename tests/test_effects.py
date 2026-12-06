@@ -20,12 +20,14 @@ NEUTRAL = ["compressor layer=6 thresh=1 ratio=1 makeup=1", "saturator layer=6 dr
            "delay layer=6 time=4 feedback=0.5 mix=0", "reverb layer=6 decay=0.9 mix=0",
            "erosion layer=6 bits=16 hold=1", "shifter layer=6 dir=w-not dir2=w-also angle=0",
            "eq layer=6 low=1 mid=1 high=1", "gate layer=6 keep=1", "beatrepeat layer=6 interval=4 length=2 mix=0",
-           "multiband layer=6 thresh=0.5 ratio=1"]
+           "multiband layer=6 thresh=0.5 ratio=1",
+           "antisynthesis layer=6 decay=0.9 limit=0.5 amount=0", "antithesis layer=6 axes=8 amount=0"]
 ACTIVE = ["compressor layer=6 thresh=0.5 ratio=8", "saturator layer=6 drive=6 mix=1",
           "delay layer=6 time=3 feedback=0.5 mix=1", "reverb layer=6 decay=0.9 mix=1",
           "erosion layer=6 bits=2", "erosion layer=6 hold=3",
           "shifter layer=12 dir=w-not dir2=w-also angle=150", "eq layer=6 low=0 mid=1 high=1.5",
-          "gate layer=6 keep=0.1", "beatrepeat layer=6 interval=4 length=2 mix=1", "multiband layer=6 thresh=0.3 ratio=8"]
+          "gate layer=6 keep=0.1", "beatrepeat layer=6 interval=4 length=2 mix=1", "multiband layer=6 thresh=0.3 ratio=8",
+          "antisynthesis layer=6 decay=0.9 limit=0.5 amount=1", "antithesis layer=6 axes=8 amount=1", "antithesis layer=6 axes=8 swing=8 amount=1"]
 
 
 @pytest.fixture(scope="module")
@@ -54,7 +56,8 @@ def test_effect_changes_the_stream(gpt2, line):
 
 
 @pytest.mark.parametrize("line", ["delay layer=6 time=3 feedback=0.5 mix=1", "reverb layer=6 decay=0.9 mix=1", "erosion layer=6 hold=3",
-                                  "beatrepeat layer=6 interval=4 length=2 mix=1"])
+                                  "beatrepeat layer=6 interval=4 length=2 mix=1", "antisynthesis layer=6 decay=0.9 limit=0.5 amount=1",
+                                  "antithesis layer=6 axes=8 swing=8 amount=1"])
 def test_history_effects_agree_between_writing_and_reading(gpt2, line):
     # Lookback, Average and Quantise's hold keep earlier positions. Writing (one position per pass, with
     # the cache) and the meters' pass (every position at once) must give the same stream: the tap

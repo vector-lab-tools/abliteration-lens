@@ -9,4 +9,4 @@ psutil>=6.0
 pytest>=8
 httpx>=0.27
 gguf>=0.19
-vector-abliteration-units @ git+https://github.com/vector-lab-tools/vector-abliteration-units@d25dbeb9e44613d447344f347fd07d476a1573a4
+vector-abliteration-units @ git+https://github.com/vector-lab-tools/vector-abliteration-units@e968e02cca6bd000a0d0d9fab9cfc828dcc9889a
