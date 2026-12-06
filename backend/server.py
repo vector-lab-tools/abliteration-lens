@@ -121,7 +121,7 @@ def blocking(job_name: str, fn):
 
 @app.get("/api/status")
 def status():
-    return {"tool": TOOL, "version": VERSION, "model": session.info or None, "device": session.device,
+    return {"tool": TOOL, "version": VERSION, "model": session.info or None, "notice": session.notice, "device": session.device,
             "job": state["job"], "job_seconds": (time.time() - state["started"]) if state["started"] else None}
 
 
@@ -175,7 +175,7 @@ async def load(request: Request):
     def fn():
         info = session.load(mid, rev)
         baselines.clear()
-        return {"model": info}
+        return {"model": info, "notice": session.notice}
     return blocking(f"loading {mid}", fn)
 
 

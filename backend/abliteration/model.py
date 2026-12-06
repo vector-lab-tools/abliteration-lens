@@ -207,29 +207,75 @@ def local_checkpoints(model_id: str) -> List[Dict[str, str]]:
     return sorted(out, key=key)
 
 
+def _expired(e: BaseException) -> bool:
+    """Whether Hugging Face refused a sign-in saved on this machine because it has expired."""
+    seen = set()
+    while e is not None and id(e) not in seen:
+        seen.add(id(e))
+        t = str(e).lower()
+        if "token" in t and "expired" in t:
+            return True
+        e = e.__cause__ or e.__context__
+    return False
+
+
+EXPIRED = "the Hugging Face sign-in saved on this machine has expired"
+SIGN_IN = "To sign in again, run .venv/bin/hf auth login in the Lens's folder."
+
+
 class Session:
     def __init__(self):
         self.model = None
         self.tokenizer = None
         self.map: Optional[ModelMap] = None
         self.info: Dict[str, Any] = {}
+        self.notice: Optional[str] = None   # what the last load has to tell the reader; not part of a recipe
         self.device = detect_device()
         self.lock = threading.RLock()    # one model job at a time
+
+    def _read(self, model_id: str, revision: Optional[str], dtype: Optional[str], folder: Optional[str] = None):
+        """The config, snapshot folder, native precision, tokenizer, precision and weights. With
+        `folder` (the model's snapshot in the cache), from the files there alone: the folder is named
+        in place of the model, since transformers 4.57 asks Hugging Face about some models by name
+        even under local_files_only."""
+        source = folder or model_id
+        kw = {"revision": None if folder else revision, "trust_remote_code": False, "local_files_only": bool(folder)}
+        config = AutoConfig.from_pretrained(source, **kw)
+        snap = folder or _snapshot_dir(model_id, revision)
+        native = _native_dtype(config, snap)
+        tok = AutoTokenizer.from_pretrained(source, **kw)
+        dtype = dtype or load_dtype(native)
+        model = AutoModelForCausalLM.from_pretrained(source, dtype=DTYPES[dtype], attn_implementation="eager", **kw)
+        return config, snap, native, tok, dtype, model
+
+    def _read_or_local(self, model_id: str, revision: Optional[str], dtype: Optional[str]):
+        """As _read, asking Hugging Face first. Where it refuses (it refuses an expired sign-in even
+        for a public model) or cannot be reached, the copy on this machine is loaded, if it is whole."""
+        try:
+            return self._read(model_id, revision, dtype)
+        except OSError as e:            # every huggingface_hub and requests error is an OSError
+            first = e
+        expired = _expired(first)
+        folder = None if os.path.isdir(model_id) else _snapshot_dir(model_id, revision)
+        if folder:
+            try:
+                out = self._read(model_id, revision, dtype, folder)
+            except (OSError, ValueError):
+                pass                    # not all of it is here: the first error is the one to report
+            else:
+                why = EXPIRED if expired else "Hugging Face refused the request or could not be reached"
+                self.notice = f"Loaded the copy on this machine: {why}." + (f" {SIGN_IN}" if expired else "")
+                return out
+        if expired:
+            raise ValueError(f"{model_id} could not be downloaded: {EXPIRED}. {SIGN_IN}") from first
+        raise first
 
     def load(self, model_id: str, revision: Optional[str] = None, dtype: Optional[str] = None,
              device: Optional[str] = None) -> Dict[str, Any]:
         with self.lock:
             self.unload()
             device = device or self.device
-            config = AutoConfig.from_pretrained(model_id, revision=revision, trust_remote_code=False)
-            snap = _snapshot_dir(model_id, revision)
-            native = _native_dtype(config, snap)
-            tok = AutoTokenizer.from_pretrained(model_id, revision=revision, trust_remote_code=False)
-            if dtype is None:
-                dtype = load_dtype(native)
-            model = AutoModelForCausalLM.from_pretrained(
-                model_id, revision=revision, dtype=DTYPES[dtype], trust_remote_code=False,
-                attn_implementation="eager")
+            config, snap, native, tok, dtype, model = self._read_or_local(model_id, revision, dtype)
             n_params = sum(p.numel() for p in model.parameters())
             model.to(device)
             model.eval()
@@ -274,6 +320,7 @@ class Session:
         self.tokenizer = None
         self.map = None
         self.info = {}
+        self.notice = None
         gc.collect()
         if torch.cuda.is_available():
             torch.cuda.empty_cache()

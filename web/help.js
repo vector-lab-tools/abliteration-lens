@@ -29,6 +29,7 @@
     { g: "Getting started", t: "Models", site: "#start",
       s: "Choosing the instrument, and a deep dive on each model.",
       b: `<p><b>Settings, Models</b> (⚙ in the top bar) lists the preset models and any other supported model already in the Hugging Face cache, each marked downloaded or not, with the loaded one marked.</p>
+      <p>Where Hugging Face refuses the request (it refuses an expired sign-in even for a public model) or cannot be reached, a model already downloaded loads from the copy on this machine. The top bar then says <b>local copy</b>, and hovering over it gives the reason.</p>
       <p>Choose one to see its deep dive:</p>
       ${dl([["Identity", "its Hugging Face id, revision and commit, who made it and when, its licence and a link to its model card."],
         ["Architecture", "its family (GPT-2, GPT-NeoX or Llama-style), layers, heads, widths, vocabulary, context, positions and tokenizer."],

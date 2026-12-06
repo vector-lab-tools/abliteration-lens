@@ -76,7 +76,7 @@ Settings, Models lists the presets and any other supported model already in the 
 
 ## Installing
 
-Requirements: macOS on Apple Silicon (MPS) or Linux; Python 3.12; [uv](https://github.com/astral-sh/uv) or pip. A model must be in the Hugging Face cache, or loading it downloads it.
+Requirements: macOS on Apple Silicon (MPS) or Linux; Python 3.12; [uv](https://github.com/astral-sh/uv) or pip. A model must be in the Hugging Face cache, or loading it downloads it. Where Hugging Face refuses the request (it refuses an expired sign-in even for a public model) or cannot be reached, a model already downloaded loads from the copy on this machine, and the top bar says "local copy".
 
 ```bash
 ./setup.sh

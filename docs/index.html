@@ -583,7 +583,7 @@ reverb layer=6 decay=0.8 mix=0.5</span>
   <section class="section wrap reveal" id="start">
     <span class="num">09</span>
     <h2>Getting started</h2>
-    <p>Requirements: macOS on Apple Silicon (MPS) or Linux, Python 3.12, and <a href="https://github.com/astral-sh/uv">uv</a> or pip. A model must be in the Hugging Face cache, or loading it downloads it.</p>
+    <p>Requirements: macOS on Apple Silicon (MPS) or Linux, Python 3.12, and <a href="https://github.com/astral-sh/uv">uv</a> or pip. A model must be in the Hugging Face cache, or loading it downloads it. Where Hugging Face refuses the request (it refuses an expired sign-in even for a public model) or cannot be reached, a model already downloaded loads from the copy on your machine, and the top bar says “local copy”.</p>
     <div class="term"><div class="label"><span>Install and run</span><span class="raw">port 8774</span></div><pre><code><span class="in">git clone https://github.com/vector-lab-tools/abliteration-lens</span>
 <span class="in">cd abliteration-lens</span>
 <span class="in">./setup.sh</span>      <span class="c"># a virtual environment in .venv, then requirements.txt</span>

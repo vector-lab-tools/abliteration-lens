@@ -156,8 +156,9 @@ async function refreshStatus() {
     S.model = s.model;
     const chip = $("#modelchip");
     if (s.model) Desk.setModel(s.model);
-    if (s.model) chip.innerHTML = `<b>${esc(s.model.name)}</b> @ ${esc(s.model.revision)} · ${s.model.n_layers}×${s.model.n_heads} · ${esc(s.model.dtype)} · ${esc(s.model.device)}` + (s.job ? ` · <span class="busy">${esc(s.job)}</span>` : "");
+    if (s.model) chip.innerHTML = `<b>${esc(s.model.name)}</b> @ ${esc(s.model.revision)} · ${s.model.n_layers}×${s.model.n_heads} · ${esc(s.model.dtype)} · ${esc(s.model.device)}${s.notice ? " · local copy" : ""}` + (s.job ? ` · <span class="busy">${esc(s.job)}</span>` : "");
     else chip.textContent = s.job ? s.job : "No model loaded";
+    chip.title = s.notice || "";          // why the copy on this machine was loaded, where it was
     $("#modelinfo").textContent = s.model ? `${s.model.architecture}, ${(s.model.n_params / 1e6).toFixed(0)}M parameters, ${s.model.n_layers} blocks × ${s.model.n_heads} heads, d=${s.model.d_model}, revision ${String(s.model.revision_hash || "").slice(0, 10)}` : "";
   } catch (e) { $("#modelchip").textContent = "The server is not answering"; }
 }
@@ -180,8 +181,9 @@ async function loadModel(id, revision) {
   if (id !== undefined) { $("#modelid").value = id; $("#revision").value = revision || ""; presetNote(); }
   const b = $("#loadbtn"); b.disabled = true; b.textContent = "Loading…";
   try {
-    await api("/api/load", { model: $("#modelid").value.trim(), revision: $("#revision").value.trim() });
+    const { notice } = await api("/api/load", { model: $("#modelid").value.trim(), revision: $("#revision").value.trim() });
     await refreshStatus(); await loadDirections(); validateChain();
+    if (notice) window.onDeskNote?.(notice);
   } finally { b.disabled = false; b.textContent = "Load"; }
 }
 window.loadModel = loadModel;
