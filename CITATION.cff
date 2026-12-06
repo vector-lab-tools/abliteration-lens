@@ -15,8 +15,8 @@ authors:
 repository-code: "https://github.com/vector-lab-tools/abliteration-lens"
 url: "https://vector-lab-tools.github.io/abliteration-lens/"
 license: GPL-3.0-or-later
-version: 0.1.23
-date-released: 2026-12-01
+version: 0.1.24
+date-released: 2026-12-06
 keywords:
   - language models
   - interpretability
